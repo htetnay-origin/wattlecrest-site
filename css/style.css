@@ -1,0 +1,27 @@
+/* Everything else on the page is Bootstrap. This file only adds the photo hover motion. */
+
+.photo {
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  transition: transform 0.5s ease;
+  transform: scale(1) translate(var(--move-x, 0), var(--move-y, 0));
+}
+
+/* Mouse over, keyboard focus, or tap (js adds .is-active) */
+.photo:hover img,
+.photo:focus-visible img,
+.photo.is-active img {
+  transform: scale(1.08) translate(var(--move-x, 0), var(--move-y, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img { transition: none; }
+  .photo:hover img,
+  .photo:focus-visible img,
+  .photo.is-active img { transform: none; }
+}
